@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Zyren De Guzman Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>try{if(localStorage.getItem("zid-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
 /* Dark violet look, referenced from diegogomes.nl. Layout: giant centered lettering across the portrait on a grid, then numbered work. */
 :root{color-scheme:dark;--bg:#12100f;--wall:#2b2621;--ink:#f9f6f2;--mute:#c0b1a6;--light:#d9a884;--line:#46382f;
@@ -439,6 +440,22 @@ body{background-image:radial-gradient(110% 75% at 50% 22%,color-mix(in srgb,var(
 #pitch .pbtn{display:inline-block;font:800 15px/1.3 var(--body);padding:13px 26px;border-radius:99px;border:1px solid var(--mute);color:var(--ink);text-decoration:none}
 #pitch .pbtn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #pitch .pbtn:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+
+/* light mode */
+html[data-theme=light]{color-scheme:light;--ink:#1d1814;--mute:#5e5147}
+html[data-theme=light] body,html[data-theme=light].webgl body{background-image:linear-gradient(rgba(70,48,30,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(70,48,30,.06) 1px,transparent 1px);background-size:56px 56px}
+html[data-theme=light] #stage,html[data-theme=light] #worldfx,html[data-theme=light] #sweep{display:none!important}
+html[data-theme=light] #intro{--bg:#12100f;--ink:#f9f6f2;--mute:#c0b1a6;--light:#d9a884;--wall:#2b2621;--line:#46382f}
+html[data-theme=light] .portrait .sil{filter:brightness(0)}
+html[data-theme=light] .hero h1{color:#fff}
+html[data-theme=light] .reel .stage p:last-of-type{background:linear-gradient(178deg,#8a5a14 10%,#b9852c 50%,#6e440b 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=light] .stage,html[data-theme=light] .verse,html[data-theme=light].webgl .verse{background:var(--wall)}
+html[data-theme=light] .tile{background:rgba(255,252,248,.92);border-color:var(--line);box-shadow:0 10px 30px rgba(70,48,30,.18)}
+html[data-theme=light] .project{box-shadow:0 8px 30px rgba(70,48,30,.08)}
+html[data-theme=light] #sitepop{box-shadow:0 30px 80px rgba(40,25,15,.35)}
+html[data-theme=light] #sitepop::backdrop{background:rgba(40,28,20,.55)}
+html[data-theme=light] .crop,html[data-theme=light] .labbox{box-shadow:0 10px 36px rgba(70,48,30,.18)}
+#theme{white-space:nowrap}
 </style><style>body{margin:0}img{max-width:100%}</style></head><body>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Intro film about Zyren"><div class="fgrid" aria-hidden="true"></div><div class="guides" id="guides" aria-hidden="true"><i></i><i></i><b></b></div><div class="idea" id="idea" aria-hidden="true"><i></i></div><div class="persp" id="persp" aria-hidden="true"><div class="cube" id="cube"><div class="face f1"><img alt=""></div><div class="face f2"><img alt=""><pre>&lt;h1&gt;All for Him&lt;/h1&gt;
 build();
@@ -459,7 +476,7 @@ explain();</pre></div><div class="face f3"><img alt=""></div><div class="face f4
 <p class="illus">The website opens in a new tab.</p></dialog>
 <div id="dot" aria-hidden="true"></div>
 <div class="wrap">
-<nav aria-label="Main"><b>Zyren</b><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#console">Terminal</a><button id="cmdbtn" aria-haspopup="dialog" aria-controls="cmdk">Commands <kbd id="kkey">Ctrl K</kbd></button><button id="replay">Watch intro</button><button id="sound" aria-pressed="false">Sound off</button><button id="xray" aria-pressed="false">How it was made</button></div></nav>
+<nav aria-label="Main"><b>Zyren</b><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#console">Terminal</a><button id="cmdbtn" aria-haspopup="dialog" aria-controls="cmdk">Commands <kbd id="kkey">Ctrl K</kbd></button><button id="replay">Watch intro</button><button id="sound" aria-pressed="false">Sound off</button><button id="xray" aria-pressed="false">How it was made</button><button id="theme" aria-pressed="false" aria-label="Switch to light mode">Light mode</button></div></nav>
 <header class="hero"><div class="cards" id="herocards" aria-hidden="true"></div>
 <div><h1 aria-label="I am Zyren Isaiah De Guzman"><span aria-hidden="true"><small>I’m</small>Zyren<br>Isaiah</span></h1>
 <p class="full">Zyren Isaiah De Guzman</p><p class="lede">Grade 12 STEM student in Dasmariñas, Cavite. I build web projects and make graphic designs, and I want to use every skill God gave me to serve Him.</p>
@@ -978,7 +995,7 @@ if('IntersectionObserver' in window){
 
 /* ---- switching worlds ---- */
 function apply(name,first){if(!WORLDS[name])name='Hello';const changed=name!==world;world=name;const w=WORLDS[name],s=rootEl.style;
- s.setProperty('--light',w.c);s.setProperty('--bg',w.bg);s.setProperty('--wall',w.wall);s.setProperty('--line',w.line);rootEl.dataset.world=name;
+ const LT=rootEl.dataset.theme==='light';s.setProperty('--light',LT?'#9a5b34':w.c);s.setProperty('--bg',LT?'#faf6f1':w.bg);s.setProperty('--wall',LT?'#efe6dc':w.wall);s.setProperty('--line',LT?'#d9cabb':w.line);rootEl.dataset.world=name;
  [...rail.children].forEach(b=>{if(b.dataset.w===name)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
  if(!on){window.__tint=rgb(w.c).map(v=>v/255);window.__warp=0}
  label();if(changed&&on&&!first){sweep.classList.remove('go');void sweep.offsetWidth;sweep.classList.add('go')}}
@@ -987,9 +1004,15 @@ function setOn(v){on=v;rootEl.classList.toggle('fx-off',!on);if(!on){cancelAnima
 sw.onclick=()=>setOn(!on);
 const ch=g('ch');new MutationObserver(()=>apply(ch.textContent)).observe(ch,{childList:true});
 apply(ch.textContent,true);setOn(on);if(calm)sw.hidden=true;
-window.__worlds={toggle:()=>setOn(!on),state:()=>({world,on,weights:Object.fromEntries(Object.entries(weight).filter(e=>e[1]>.5).map(e=>[e[0],+e[1].toFixed(2)]))})};
+window.__worlds={reapply:()=>apply(world,true),toggle:()=>setOn(!on),state:()=>({world,on,weights:Object.fromEntries(Object.entries(weight).filter(e=>e[1]>.5).map(e=>[e[0],+e[1].toFixed(2)]))})};
 })();
 
 
+</script>
+<script>
+(()=>{const r=document.documentElement,b=document.getElementById('theme');
+function paint(){const l=r.dataset.theme==='light';b.setAttribute('aria-pressed',l);b.textContent=l?'Dark mode':'Light mode';b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode')}
+b.onclick=()=>{if(r.dataset.theme==='light')delete r.dataset.theme;else r.dataset.theme='light';try{localStorage.setItem('zid-theme',r.dataset.theme==='light'?'light':'dark')}catch(e){}paint();if(window.__worlds&&__worlds.reapply)__worlds.reapply()};
+paint();if(r.dataset.theme==='light'&&window.__worlds&&__worlds.reapply)__worlds.reapply()})();
 </script>
 </body></html>
